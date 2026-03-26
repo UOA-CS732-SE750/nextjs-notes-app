@@ -1,4 +1,4 @@
-import { getNotes } from "@/lib/notes";
+import { getFilteredNotes } from "@/lib/actions/notes-actions";
 import SearchFilter from "@/lib/components/SearchFilter";
 import NotesList from "@/lib/components/NotesList";
 import NewNoteForm from "@/lib/components/NewNoteForm";
@@ -14,16 +14,7 @@ type HomeProps = {
 // Server Component - demonstrates search params
 export default async function Home({ searchParams }: HomeProps) {
   const { search } = await searchParams;
-  const allNotes = getNotes();
-
-  // Filter notes based on search param
-  const filteredNotes = search
-    ? allNotes.filter(
-        (note) =>
-          note.title.toLowerCase().includes(search.toLowerCase()) ||
-          note.content.toLowerCase().includes(search.toLowerCase())
-      )
-    : allNotes;
+  const filteredNotes = await getFilteredNotes(search);
 
   return (
     <div>

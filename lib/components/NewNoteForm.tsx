@@ -1,4 +1,4 @@
-import { createNote } from "@/app/actions";
+import { createNote } from "@/lib/actions/notes-actions";
 
 // Server Component - form using server action
 export default function NewNoteForm() {

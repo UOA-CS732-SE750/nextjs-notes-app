@@ -22,7 +22,7 @@ export default function SearchFilter() {
   };
 
   return (
-    <div className="mb-6">
+    <div className="mb-6 relative">
       <input
         type="text"
         placeholder="Search notes..."
@@ -30,7 +30,7 @@ export default function SearchFilter() {
         onChange={(e) => handleSearch(e.target.value)}
         className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
-      {isPending && <p className="text-sm text-slate-500 mt-1">Searching...</p>}
+      {isPending && <p className="text-sm text-slate-500 absolute top-full mt-1">Searching...</p>}
     </div>
   );
 }
